@@ -1,0 +1,5 @@
+# Caddy tự xin chứng chỉ HTTPS (Let's Encrypt) cho tên miền khai báo trong .env
+{$CR_DOMAIN} {
+	encode gzip
+	reverse_proxy carrental:48000
+}

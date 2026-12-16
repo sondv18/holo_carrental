@@ -1,0 +1,55 @@
+HOLO CarRental - HƯỚNG DẪN NHANH
+================================
+
+1. KHỞI ĐỘNG
+   - Bấm biểu tượng "HOLO CarRental" trên màn hình. Cửa sổ phần mềm tự mở.
+   - Biểu tượng nhỏ ở khay hệ thống: bấm đúp để mở lại; chuột phải để
+     Sao lưu ngay / Mở thư mục dữ liệu / Mở bằng trình duyệt / Thoát.
+   - Lần đầu: nhập tên cửa hàng, tạo tài khoản chủ (mật khẩu + mã PIN),
+     đọc và tích ô đồng ý điều khoản. Có thể bật dữ liệu mẫu để làm quen.
+
+2. CHUẨN BỊ
+   - Đội xe > Loại xe & bảng giá: giá giờ / ngày / tuần, cọc, km miễn phí
+     mỗi ngày, phí km vượt, phí trễ, phí xăng, phụ kiện kèm xe.
+   - Đội xe > Xe & giấy tờ: thêm từng xe (biển số không trùng), nhập đăng ký,
+     đăng kiểm, bảo hiểm kèm ngày hết hạn.
+   - Quản trị > Cài đặt: thời gian chuẩn bị giữa hai đơn, phút ân hạn trả trễ,
+     điều khoản in trên hợp đồng (mẫu, cửa hàng tự rà soát).
+
+3. ĐẶT XE
+   - F1 hoặc "Tạo đơn thuê": chọn giờ nhận / trả, chi nhánh -> danh sách xe
+     trống kèm giá. Hoặc mở Lịch xe và bấm vào ô trống của xe.
+   - Chọn khách (gõ tên / SĐT / CCCD) hoặc thêm khách mới.
+   - "Lưu báo giá" không giữ xe; "Đặt xe" giữ lịch ngay.
+
+4. GIAO XE
+   - Mở ca (Cho thuê > Ca) trước khi thu tiền.
+   - Trong đơn: Thu cọc, Nhận giấy tờ giữ, In hợp đồng.
+   - "Giao xe": tích đã kiểm tra bản gốc giấy tờ khách, nhập km, xăng,
+     phụ kiện, tình trạng, chụp ảnh. Thiếu cọc / giấy tờ xe hết hạn thì
+     quản lý nhập PIN để duyệt.
+
+5. TRONG LÚC THUÊ
+   - Gia hạn (nếu lịch sau còn trống), Đổi xe, Báo sự cố, Thêm phụ phí.
+
+6. NHẬN LẠI XE & QUYẾT TOÁN
+   - "Nhận lại xe": nhập km, xăng, tình trạng, ảnh. Phí trễ, vượt km, xăng
+     được tính sẵn; thêm phí hư hỏng, vệ sinh nếu có. Xe hỏng thì tích
+     "cần bảo dưỡng" để khóa xe.
+   - "Quyết toán & đóng đơn": cấn trừ cọc, hoàn phần cọc dư hoặc thu thêm /
+     ghi nợ. Trả hết giấy tờ giữ trước khi đóng đơn.
+   - Đơn đã đóng chỉ điều chỉnh bằng "Điều chỉnh sau quyết toán" (có lý do).
+
+7. KẾT CA
+   - Cho thuê > Ca > Kết ca > nhập tiền mặt đếm thực tế. Lệch thì ghi chú.
+
+8. SAO LƯU - RẤT QUAN TRỌNG
+   - Phần mềm tự sao lưu mỗi ngày, khi kết ca và khi thoát.
+   - Vào "Sao lưu" đặt THƯ MỤC SAO LƯU NGOÀI (USB, ổ khác, OneDrive...).
+     Đặt mật khẩu sao lưu: dữ liệu có CCCD, GPLX của khách.
+   - Dữ liệu nằm tại: %LOCALAPPDATA%\CarRentalHoloAI\data
+
+9. GIẤY PHÉP
+   Phần mềm tự do theo GNU GPL v3 hoặc mới hơn (xem LICENSE.txt).
+   Không có bảo hành. Hợp đồng in ra là mẫu tham khảo, không phải tư vấn
+   pháp lý; phiếu in ra không phải hóa đơn điện tử theo quy định thuế.
