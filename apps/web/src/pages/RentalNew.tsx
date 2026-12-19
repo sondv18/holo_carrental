@@ -84,7 +84,7 @@ export default function RentalNew() {
   return (
     <div className="space-y-4">
       <PageHeader title={t('Tạo đơn thuê')}>{t('Chọn thời gian thuê, hệ thống chỉ cho chọn xe còn trống trong khoảng đó.')}</PageHeader>
-      <Card title={t('1. Thời gian thuê')}>
+      <Card tour="rental-new-time" title={t('1. Thời gian thuê')}>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Field label={t('Nhận xe lúc')}>
             <DateTimeInput value={startAt} onChange={(v) => (setStartAt(v), v && endAt && endAt <= v && setEndAt(v + DAY_MS))} />
@@ -108,7 +108,7 @@ export default function RentalNew() {
         </div>
       </Card>
 
-      <Card title={t('2. Chọn xe')}>
+      <Card tour="rental-new-assets" title={t('2. Chọn xe')}>
         {avail.isError && <Alert kind="error">{errMsg(avail.error)}</Alert>}
         {avail.data?.length === 0 && <div className="py-6 text-center text-slate-500">{t('Chưa có xe nào. Vào Xe & giấy tờ để thêm xe.')}</div>}
         <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
@@ -165,7 +165,7 @@ export default function RentalNew() {
         </div>
       </Card>
 
-      <Card title={t('3. Khách hàng')}>
+      <Card tour="rental-new-customer" title={t('3. Khách hàng')}>
         {customer ? (
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -209,7 +209,7 @@ export default function RentalNew() {
         )}
       </Card>
 
-      <Card title={t('4. Tiền cọc, giảm giá, giao nhận')}>
+      <Card tour="rental-new-terms" title={t('4. Tiền cọc, giảm giá, giao nhận')}>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Field label={t('Tiền cọc yêu cầu')}>
             <MoneyInput value={deposit ?? chosen?.quote.depositMinor ?? 0} onChange={setDeposit} />
@@ -232,7 +232,7 @@ export default function RentalNew() {
         </div>
       </Card>
 
-      <Card>
+      <Card tour="rental-new-submit">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             {chosen ? (

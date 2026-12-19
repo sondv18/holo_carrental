@@ -29,13 +29,13 @@ export default function Customers() {
         title={t('Khách hàng & công nợ')}
         actions={
           can('customers.write') && (
-            <Button onClick={() => setEdit('new')}>
+            <Button data-tour="customers-add" onClick={() => setEdit('new')}>
               <Plus size={16} /> {t('Thêm khách')}
             </Button>
           )
         }
       />
-      <div className="mb-3 flex items-center gap-3">
+      <div data-tour="customers-search" className="mb-3 flex items-center gap-3">
         <Input
           className="w-72"
           placeholder={t('Tên, SĐT, CCCD, GPLX…')}
@@ -137,6 +137,7 @@ export function CustomerForm({ customer, onClose, onSaved }: { customer: any | n
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setF({ ...f, [k]: e.target.value });
   return (
     <Modal
+      tour="customer-form"
       open
       onClose={onClose}
       title={customer ? t('Sửa khách: {name}', { name: customer.name }) : t('Thêm khách hàng')}

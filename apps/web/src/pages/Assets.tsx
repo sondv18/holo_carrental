@@ -55,14 +55,14 @@ export default function Assets() {
               <Download size={16} /> {t('Xuất Excel')}
             </Button>
             {can('assets.write') && (
-              <Button onClick={() => setEdit({})}>
+              <Button data-tour="assets-add" onClick={() => setEdit({})}>
                 <Plus size={16} /> {t('Thêm xe')}
               </Button>
             )}
           </>
         }
       />
-      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+      <div data-tour="assets-filter" className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
         <Input placeholder={t('Biển số, mã xe, số khung…')} value={q} onChange={(e) => setQ(e.target.value)} />
         <Select value={state} onChange={(e) => setState(e.target.value)}>
           <option value="">{t('Mọi trạng thái')}</option>
@@ -83,6 +83,7 @@ export default function Assets() {
         <BranchSelect value={branchId} onChange={setBranchId} />
       </div>
       <Table
+        tour="assets-list"
         rows={list.data ?? []}
         rowKey={(r) => r.id}
         onRow={(r) => setSp({ id: r.id })}
@@ -174,6 +175,7 @@ function AssetForm({ asset, onClose }: { asset: any | null; onClose: () => void 
   };
   return (
     <Modal
+      tour="asset-form"
       open
       size="lg"
       onClose={onClose}

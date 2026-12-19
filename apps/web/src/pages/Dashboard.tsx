@@ -6,6 +6,7 @@ import { d as d0, docTypeLabel, dt, km, money, pct } from '../lib/format.ts';
 import { useApp } from '../lib/store.ts';
 import { t, tMsg } from '../lib/i18n.ts';
 import { Alert, Card, Loading, PageHeader, Stat } from '../components/ui.tsx';
+import { OnboardingChecklist } from '../onboarding/index.ts';
 
 export default function Dashboard() {
   const can = useApp((s) => s.can);
@@ -18,6 +19,7 @@ export default function Dashboard() {
   return (
     <div>
       <PageHeader title={t('Xin chào, {name}', { name: me.user.fullName })}>{t('Tổng quan hoạt động hôm nay')}</PageHeader>
+      <OnboardingChecklist />
       <div className="mb-4 space-y-2">
         {info.data?.backup?.externalWarning && can('backup.create') && (
           <Alert kind="warn">
@@ -42,7 +44,7 @@ export default function Dashboard() {
         <Loading />
       ) : (
         <div className="space-y-4">
-          <div className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-4">
+          <div data-tour="dashboard-stats" className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-4">
             <Stat label={t('Xe đang cho thuê')} value={`${d.assetStates.on_rent ?? 0}`} sub={t('Công suất hiện tại {pct}', { pct: pct(d.utilizationNowBp) })} />
             <Stat label={t('Xe sẵn sàng')} value={`${d.assetStates.ready ?? 0}`} sub={t('{n} xe đang bảo dưỡng', { n: d.assetStates.maintenance ?? 0 })} tone="green" />
             <Stat label={t('Quá hạn trả')} value={d.overdue.length} tone={d.overdue.length ? 'red' : undefined} sub={t('{n} đơn chờ quyết toán', { n: d.toSettle.length })} />
