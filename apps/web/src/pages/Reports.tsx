@@ -9,7 +9,7 @@ import { methodLabel, money, monthStartIso, paymentKindLabel, pct, todayIso } fr
 import { toast } from '../lib/store.ts';
 import { t } from '../lib/i18n.ts';
 import { DateRange, rangeQs, type Range } from '../components/DateRange.tsx';
-import { Button, Card, PageHeader, Stat, Table, Tabs } from '../components/ui.tsx';
+import { Button, Card, Loading, PageHeader, Stat, Table, Tabs } from '../components/ui.tsx';
 import { BranchSelect } from './Rentals.tsx';
 
 type Kind = 'assets' | 'revenue' | 'debts';
@@ -48,7 +48,14 @@ export default function Reports() {
           <BranchSelect value={branchId} onChange={setBranchId} />
         </div>
       </div>
-      {s && (
+      {/* Khung data-tour có ngay từ lúc vào màn (kể cả khi đang tải): bấm ❓ sớm không làm thiếu bước của hướng dẫn */}
+      {!s ? (
+        summary.isLoading && (
+          <div data-tour="reports-stats">
+            <Loading />
+          </div>
+        )
+      ) : (
         <div data-tour="reports-stats" className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-4">
           <Stat label={t('Doanh thu')} value={money(s.revenueMinor)} sub={t('{n} đơn · tiền thuê {base} · phụ phí {charges}', { n: s.rentals, base: money(s.baseMinor), charges: money(s.chargesMinor) })} />
           <Stat label={t('Giảm giá')} value={money(s.discountMinor)} />
