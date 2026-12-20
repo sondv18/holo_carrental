@@ -5,7 +5,7 @@
 # Cập nhật:  docker compose pull && docker compose up -d
 services:
   carrental:
-    image: ghcr.io/sondv18/holo_carrental:${CR_VERSION:-2}
+    image: ghcr.io/sondv18/holo_carrental:${CR_VERSION:-0}
     restart: unless-stopped
     environment:
       CR_PUBLIC_HOSTS: ${CR_DOMAIN:?Khai báo CR_DOMAIN trong file .env}
