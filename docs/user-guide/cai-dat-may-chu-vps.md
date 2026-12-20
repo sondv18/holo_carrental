@@ -1,6 +1,6 @@
 # Cài HOLO CarRental lên máy chủ (VPS)
 
-Dùng khi bạn muốn **nhân viên và chủ cửa hàng vào phần mềm bằng trình duyệt Chrome từ bất cứ đâu**, kể cả bằng mạng 4G trên điện thoại. Nếu chỉ bán trên một máy tại quầy, dùng bản cài Windows (`Setup.exe`) là đủ, không cần làm theo tài liệu này.
+Dùng khi bạn muốn **nhân viên và chủ cửa hàng vào phần mềm bằng trình duyệt Chrome từ bất cứ đâu**, kể cả bằng mạng 4G trên điện thoại. Nếu chỉ dùng trên một máy tại quầy, dùng bản cài Windows (`Setup.exe`) là đủ, không cần làm theo tài liệu này.
 
 > **Lưu ý quan trọng:** khi chạy trên máy chủ, quầy **cần Internet** để giao, nhận xe. Mất mạng tại cửa hàng thì không vào được phần mềm. Nên có mạng dự phòng (phát 4G từ điện thoại).
 
@@ -41,15 +41,15 @@ Mở địa chỉ POS bằng Chrome trên điện thoại, bấm menu ⋮ rồi 
 
 Trên điện thoại có thanh điều hướng dưới đáy: **Tổng quan, Lịch xe, Đơn thuê, Báo cáo** và nút **Thêm** để mở toàn bộ menu.
 
-## 4. In hóa đơn từ Chrome
+## 4. In hợp đồng, biên bản từ Chrome
 
-Bản trên máy chủ in qua hộp thoại in của Chrome. Muốn máy thu ngân **in thẳng không cần bấm**, tạo shortcut Chrome trên máy đó với tham số:
+Bản trên máy chủ in qua hộp thoại in của Chrome. Muốn máy tại quầy **in thẳng không cần bấm**, tạo shortcut Chrome trên máy đó với tham số:
 
 ```
 "C:\Program Files\Google\Chrome\Application\chrome.exe" --kiosk-printing --app=https://thuexe.cuahang.vn
 ```
 
-Máy in hóa đơn phải đặt là **máy in mặc định** của Windows.
+Máy in (A4 cho hợp đồng, biên bản) phải đặt là **máy in mặc định** của Windows.
 
 ## 5. Sao lưu
 

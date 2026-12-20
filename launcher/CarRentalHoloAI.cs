@@ -35,7 +35,7 @@ namespace CarRentalHoloAI
                 Paths paths = Paths.Resolve();
                 if (!created)
                 {
-                    // Đã chạy: chỉ mở lại cửa sổ bán hàng
+                    // Đã chạy: chỉ mở lại cửa sổ phần mềm
                     int port = Paths.ReadPort(paths);
                     if (port > 0) Browser.Open(paths, port, "/");
                     return;
@@ -185,7 +185,7 @@ namespace CarRentalHoloAI
             tray.Text = "HOLO CarRental";
             tray.Visible = true;
             ContextMenuStrip menu = new ContextMenuStrip();
-            menu.Items.Add("Mở màn hình bán hàng", null, delegate { OpenPos(); });
+            menu.Items.Add("Mở HOLO CarRental", null, delegate { OpenPos(); });
             menu.Items.Add("Mở bằng trình duyệt", null, delegate { OpenInBrowser(); });
             menu.Items.Add("Sao chép địa chỉ", null, delegate { CopyAddress(); });
             menu.Items.Add(new ToolStripSeparator());
@@ -347,7 +347,7 @@ namespace CarRentalHoloAI
                     MessageBox.Show("Máy chủ POS dừng bất thường nhiều lần. Dữ liệu đã ghi vẫn an toàn.\nHãy gửi thư mục nhật ký cho người hỗ trợ:\n" + Path.Combine(paths.DataDir, "logs"), "HOLO CarRental", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
-                tray.ShowBalloonTip(4000, "HOLO CarRental", "Máy chủ bán hàng vừa dừng, đang tự khởi động lại…", ToolTipIcon.Warning);
+                tray.ShowBalloonTip(4000, "HOLO CarRental", "Máy chủ phần mềm vừa dừng, đang tự khởi động lại…", ToolTipIcon.Warning);
                 StartNode();
             }, null);
         }
@@ -487,7 +487,7 @@ namespace CarRentalHoloAI
                     bool shiftOpen = st.Contains("\"shiftOpen\":true");
                     List<string> warn = new List<string>();
                     if (d.Success && int.Parse(d.Groups[1].Value) > 0) warn.Add("Còn " + d.Groups[1].Value + " đơn tạm chưa thanh toán (sẽ được giữ lại cho lần sau).");
-                    if (shiftOpen) warn.Add("Ca bán hàng chưa kết (có thể kết ca lần sau).");
+                    if (shiftOpen) warn.Add("Ca làm việc chưa kết (có thể kết ca lần sau).");
                     string text = (warn.Count > 0 ? string.Join("\n", warn.ToArray()) + "\n\n" : "") + "Thoát HOLO CarRental? Dữ liệu sẽ được sao lưu trước khi tắt.";
                     if (MessageBox.Show(text, "Thoát HOLO CarRental", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
                 }
