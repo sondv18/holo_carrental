@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## 0.1.1 — 2026-12-20 (Hướng dẫn trong phần mềm)
+- Hành trình hướng dẫn liền mạch qua 10 màn (Tổng quan → Cài đặt cửa hàng → Loại xe & giá thuê → Xe & giấy tờ → Khách hàng → Lịch xe → Tạo đơn thuê → Giao / nhận xe → Ca & tiền mặt → Báo cáo); nút ❓ "Từ màn này đến hết" / "Chỉ màn này"; trang Hướng dẫn xem từ đầu hoặc tiếp tục từ chỗ dừng.
+- Bỏ qua màn / bước không có quyền, bộ đếm "Màn x/y · Bước a/b"; khung hướng dẫn theo màu chủ đạo. Xem docs/release-notes/v0.1.1.md.
+
 ## 0.1.0 — 2026-12-16 (HOLO CarRental: lõi lịch xe cho thuê)
 - Sản phẩm mới dựng từ khuôn HOLO POS: bỏ bán hàng, hàng hóa, kho; thêm xe, loại xe & bảng giá, lịch xe chống trùng, đơn thuê (báo giá → đặt → giao → nhận → quyết toán), gia hạn, đổi xe, sự cố, phụ phí tự tính, cọc & giấy tờ giữ, in hợp đồng & biên bản A4, bảo dưỡng, chi nhánh, báo cáo hiệu quả từng xe. Chi tiết: `docs/release-notes/v0.1.0.md`.
 - Đánh lại số phiên bản từ 0.1.0. Các mục dưới đây là lịch sử của khuôn HOLO POS.

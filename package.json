@@ -1,6 +1,6 @@
 {
   "name": "carrental-holoai",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "HOLO CarRental - quản lý cho thuê ô tô, xe máy: lịch xe, cọc, bàn giao. Chạy trên 1 máy Windows hoặc trên VPS",
