@@ -44,14 +44,14 @@ interface NavItem {
   perm?: Permission;
 }
 /** Thanh điều hướng dưới đáy trên điện thoại: các màn chủ cửa hàng hay xem nhất. */
-const MOBILE_TABS: NavItem[] = [
+export const MOBILE_TABS: NavItem[] = [
   { to: '/', label: 'Tổng quan', icon: <Home size={20} /> },
   { to: '/calendar', label: 'Lịch xe', icon: <CalendarRange size={20} />, perm: 'rentals.read' },
   { to: '/rentals', label: 'Đơn thuê', icon: <FileText size={20} />, perm: 'rentals.read' },
   { to: '/reports', label: 'Báo cáo', icon: <BarChart3 size={20} />, perm: 'reports.view' },
 ];
 
-const NAV: { group: string; items: NavItem[] }[] = [
+export const NAV: { group: string; items: NavItem[] }[] = [
   {
     group: 'Cho thuê',
     items: [
@@ -60,7 +60,8 @@ const NAV: { group: string; items: NavItem[] }[] = [
       { to: '/calendar', label: 'Lịch xe', icon: <CalendarRange size={18} />, perm: 'rentals.read' },
       { to: '/rentals', label: 'Đơn thuê', icon: <FileText size={18} />, perm: 'rentals.read' },
       { to: '/customers', label: 'Khách hàng & công nợ', icon: <Users size={18} />, perm: 'customers.read' },
-      { to: '/shifts', label: 'Ca làm việc', icon: <Clock size={18} /> },
+      // Kỹ thuật viên không mở / kết ca được (máy chủ đòi shifts.open_close): không hiện màn này
+      { to: '/shifts', label: 'Ca làm việc', icon: <Clock size={18} />, perm: 'shifts.open_close' },
     ],
   },
   {
