@@ -306,6 +306,43 @@ const handover: TourDef = {
   ],
 };
 
+const maintenance: TourDef = {
+  id: 'maintenance',
+  title: 'Bảo dưỡng xe',
+  screen: 'Bảo dưỡng',
+  summary: 'Lên lịch bảo dưỡng, sửa chữa, đăng kiểm; xe đang làm bị khóa; hoàn tất ghi chi phí và hạn kế tiếp.',
+  routes: ['/maintenance'],
+  perms: ['maintenance.read'],
+  steps: [
+    {
+      target: 'maint-add',
+      route: '/maintenance',
+      optional: true, // chỉ hiện với tài khoản được ghi phiếu bảo dưỡng
+      title: 'Lên lịch bảo dưỡng',
+      body: 'Chọn xe, loại việc (định kỳ, sửa chữa, đăng kiểm), thời gian bắt đầu và dự kiến xong, gara và chi phí dự kiến. Khoảng thời gian này được giữ trên lịch xe nên không ai đặt trùng được.',
+      side: 'bottom',
+    },
+    {
+      target: 'maint-filter',
+      route: '/maintenance',
+      title: 'Lọc phiếu',
+      body: 'Mặc định chỉ hiện phiếu chưa xong (đã lên lịch, đang làm). Chọn Hoàn tất hoặc Đã hủy để xem lại lịch sử bảo dưỡng.',
+      side: 'bottom',
+    },
+    {
+      target: 'maint-list',
+      optional: true, // chỉ có khi đã có phiếu
+      title: 'Bắt đầu và theo dõi',
+      body: 'Mỗi phiếu ghi xe, nội dung, thời gian và chi phí. Bấm Bắt đầu khi đưa xe đi làm: xe bị khóa, không đặt hay giao cho khách được. Phiếu không làm nữa thì Hủy kèm lý do.',
+      side: 'top',
+    },
+    {
+      title: 'Hoàn tất phiếu',
+      body: 'Làm xong bấm Hoàn tất, nhập chi phí thực tế, số km lúc xong và hạn bảo dưỡng tiếp theo (theo km hoặc ngày). Xe sẵn sàng cho thuê lại, và cột Cảnh báo ở màn Xe sẽ nhắc khi đến hạn.',
+    },
+  ],
+};
+
 const shifts: TourDef = {
   id: 'shifts',
   title: 'Ca làm việc và tiền mặt',
@@ -391,19 +428,19 @@ const printing: TourDef = {
   ],
 };
 
-export const TOURS: TourDef[] = [welcome, storeInfo, assetTypes, assets, customers, calendar, rentalNew, handover, shifts, reports, printing];
+export const TOURS: TourDef[] = [welcome, storeInfo, assetTypes, assets, customers, calendar, rentalNew, handover, maintenance, shifts, reports, printing];
 
 /**
  * Hành trình đầy đủ: đi liền mạch qua các màn theo thứ tự nghiệp vụ cho thuê xe
- * (cài đặt → loại xe / giá thuê → xe → khách → lịch xe → hợp đồng thuê → giao / nhận xe → thu tiền, ca → báo cáo).
+ * (cài đặt → loại xe / giá thuê → xe → khách → lịch xe → hợp đồng thuê → giao / nhận xe → bảo dưỡng → thu tiền, ca → báo cáo).
  * Màn người dùng không có quyền thì tự bỏ qua (nhân viên cho thuê: Tổng quan → Khách hàng → Lịch xe → Tạo đơn thuê →
- * Giao / nhận xe → Ca & tiền mặt).
+ * Giao / nhận xe → Bảo dưỡng → Ca & tiền mặt).
  */
 export const FULL_JOURNEY: JourneyDef = {
   id: 'journey-full',
   title: 'Hướng dẫn đầy đủ',
   summary: 'Đi lần lượt qua các màn chính, từ chuẩn bị cửa hàng, đội xe tới cho thuê, giao nhận xe và xem báo cáo.',
-  tourIds: ['welcome', 'store-info', 'asset-types', 'assets', 'customers', 'calendar', 'rental-new', 'handover', 'shifts', 'reports'],
+  tourIds: ['welcome', 'store-info', 'asset-types', 'assets', 'customers', 'calendar', 'rental-new', 'handover', 'maintenance', 'shifts', 'reports'],
   autoStartRoles: ['admin'],
 };
 export const JOURNEYS: JourneyDef[] = [FULL_JOURNEY];

@@ -52,7 +52,7 @@ export default function Maintenance() {
         title={t('Bảo dưỡng')}
         actions={
           can('maintenance.write') && (
-            <Button onClick={() => setCreating(true)}>
+            <Button data-tour="maint-add" onClick={() => setCreating(true)}>
               <Plus size={16} /> {t('Lên lịch bảo dưỡng')}
             </Button>
           )
@@ -60,7 +60,7 @@ export default function Maintenance() {
       >
         {t('Xe đang bảo dưỡng bị khóa, không đặt hay giao được cho khách.')}
       </PageHeader>
-      <div className="w-60">
+      <div className="w-60" data-tour="maint-filter">
         <Select value={status} onChange={(e) => setStatus(e.target.value)}>
           <option value="planned,in_progress">{t('Chưa xong')}</option>
           <option value="done">{t('Hoàn tất')}</option>
@@ -70,6 +70,7 @@ export default function Maintenance() {
       </div>
       {sel && <Alert kind="info">{t('Đang xem phiếu {code}', { code: sel.code })}</Alert>}
       <Table
+        tour="maint-list"
         rows={list.data ?? []}
         rowKey={(r) => r.id}
         onRow={(r) => setSp({ id: r.id })}

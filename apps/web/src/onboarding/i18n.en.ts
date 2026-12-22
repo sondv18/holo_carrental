@@ -154,6 +154,23 @@ const en: Record<string, string> = {
   'Thu tiền và cọc': 'Payments and deposit',
   'Thu cọc, thu tiền thuê bằng tiền mặt, chuyển khoản VietQR hoặc thẻ. Khi quyết toán, phụ phí được cấn trừ vào cọc, phần dư hoàn lại hoặc ghi công nợ.':
     'Take the deposit and rent in cash, VietQR transfer or card. On settlement, extra fees are offset against the deposit and the rest is refunded or recorded as debt.',
+  // Tour: Bảo dưỡng
+  'Bảo dưỡng xe': 'Vehicle maintenance',
+  'Bảo dưỡng': 'Maintenance',
+  'Lên lịch bảo dưỡng, sửa chữa, đăng kiểm; xe đang làm bị khóa; hoàn tất ghi chi phí và hạn kế tiếp.':
+    'Schedule servicing, repairs and inspections; vehicles in the workshop are locked; on completion record the cost and the next due date.',
+  'Lên lịch bảo dưỡng': 'Schedule maintenance',
+  'Chọn xe, loại việc (định kỳ, sửa chữa, đăng kiểm), thời gian bắt đầu và dự kiến xong, gara và chi phí dự kiến. Khoảng thời gian này được giữ trên lịch xe nên không ai đặt trùng được.':
+    'Pick the vehicle, the type of work (routine service, repair, inspection), start and expected finish, the garage and the estimated cost. That time is held on the vehicle calendar so nobody can book over it.',
+  'Lọc phiếu': 'Filter work orders',
+  'Mặc định chỉ hiện phiếu chưa xong (đã lên lịch, đang làm). Chọn Hoàn tất hoặc Đã hủy để xem lại lịch sử bảo dưỡng.':
+    'By default only unfinished work orders show (scheduled, in progress). Choose Completed or Cancelled to review the maintenance history.',
+  'Bắt đầu và theo dõi': 'Start and track',
+  'Mỗi phiếu ghi xe, nội dung, thời gian và chi phí. Bấm Bắt đầu khi đưa xe đi làm: xe bị khóa, không đặt hay giao cho khách được. Phiếu không làm nữa thì Hủy kèm lý do.':
+    'Each work order shows the vehicle, the work, the time and the cost. Click Start when the vehicle goes in: it is locked and cannot be booked or handed over. Cancel a work order you no longer need, with a reason.',
+  'Hoàn tất phiếu': 'Complete the work order',
+  'Làm xong bấm Hoàn tất, nhập chi phí thực tế, số km lúc xong và hạn bảo dưỡng tiếp theo (theo km hoặc ngày). Xe sẵn sàng cho thuê lại, và cột Cảnh báo ở màn Xe sẽ nhắc khi đến hạn.':
+    'When done, click Complete and enter the actual cost, the odometer reading and the next service (by km or date). The vehicle is available again, and the Warnings column on the Vehicles screen reminds you when it is due.',
   // Tour: Ca & tiền mặt
   'Ca làm việc và tiền mặt': 'Shifts and cash',
   'Mở ca, kết ca, đối soát tiền mặt thu trong ca.': 'Open and close shifts and reconcile the cash taken in each shift.',
